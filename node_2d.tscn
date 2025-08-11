@@ -1,0 +1,275 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3he6k6vvhcnf"]
+
+[ext_resource type="Script" uid="uid://bq64le35ju0p6" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://coq53orev7mrf" path="res://28_28.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://de45l8y8odoux" path="res://柱状图.gd" id="2_q6r6c"]
+[ext_resource type="Script" uid="uid://cib6c4a8he8ls" path="res://画布.gd" id="3_epypp"]
+[ext_resource type="Texture2D" uid="uid://dgfvyhip2s5hj" path="res://200_3.png" id="3_kdubu"]
+[ext_resource type="Script" uid="uid://cyywnqpsd7dic" path="res://功能.gd" id="4_0hol4"]
+
+[sub_resource type="FontVariation" id="FontVariation_d21ai"]
+variation_embolden = 2.0
+variation_transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+spacing_top = -12
+spacing_bottom = -16
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_wtcfe")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 26.0
+offset_right = 554.0
+offset_bottom = 193.0
+
+[node name="清空" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "清空"
+
+[node name="1" type="HBoxContainer" parent="Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/VBoxContainer/1"]
+layout_mode = 2
+text = "推测+反传"
+
+[node name="预测" type="Label" parent="Control/VBoxContainer/1"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="2" type="HBoxContainer" parent="Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="反向传播" type="Button" parent="Control/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="保存" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "保存"
+
+[node name="加载" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "加载"
+
+[node name="交叉熵" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "交叉熵"
+
+[node name="显示结果" type="LineEdit" parent="Control"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+offset_left = 11.0
+offset_top = 201.0
+offset_right = 79.5625
+offset_bottom = 232.0
+text = "0"
+alignment = 1
+
+[node name="Label" type="Label" parent="Control"]
+top_level = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 7.0
+offset_right = 147.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_d21ai")
+text = "0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"
+paragraph_separator = " "
+
+[node name="_" type="Label" parent="Control"]
+top_level = true
+layout_mode = 0
+offset_left = 163.0
+offset_top = 6.0
+offset_right = 305.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_d21ai")
+text = "."
+paragraph_separator = " "
+
+[node name="概率分布" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 164.0
+offset_bottom = 94.0
+script = ExtResource("2_q6r6c")
+
+[node name="0" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="1" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="2" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="3" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="4" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="5" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="6" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="7" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="8" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="9" type="TextureProgressBar" parent="Control/概率分布"]
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.1
+nine_patch_stretch = true
+stretch_margin_right = 150
+stretch_margin_bottom = 5
+texture_progress = ExtResource("3_kdubu")
+
+[node name="shuzi" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 241.0
+offset_right = 82.0
+offset_bottom = 272.0
+text = "自动训练"
+
+[node name="保存数字" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 281.0
+offset_right = 113.0
+offset_bottom = 312.0
+text = "保存数字图片"
+
+[node name="正确率" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 196.0
+offset_right = 551.0
+offset_bottom = 219.0
+text = "正确率"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_left = 234.0
+offset_top = 143.0
+offset_right = 274.0
+offset_bottom = 183.0
+size_flags_horizontal = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(28, 28)
+render_target_update_mode = 4
+
+[node name="Node2D" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
+texture = ExtResource("2_0e48y")
+centered = false
+script = ExtResource("3_epypp")
+
+[node name="功能" type="Node" parent="." node_paths=PackedStringArray("图")]
+script = ExtResource("4_0hol4")
+"图" = NodePath("../SubViewportContainer/SubViewport/Node2D")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="button_down" from="Control/VBoxContainer/清空" to="SubViewportContainer/SubViewport/Node2D" method="_on_清空_button_down"]
+[connection signal="button_down" from="Control/VBoxContainer/1/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="Control/VBoxContainer/反向传播" to="." method="_on_反向传播_button_down"]
+[connection signal="button_down" from="Control/VBoxContainer/保存" to="." method="_on_保存_button_down"]
+[connection signal="button_down" from="Control/VBoxContainer/加载" to="." method="_on_加载_button_down"]
+[connection signal="button_down" from="Control/shuzi" to="." method="_on_shuzi_button_down"]
+[connection signal="button_down" from="Control/保存数字" to="." method="_on_保存数字_button_down"]
